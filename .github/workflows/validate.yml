@@ -1,0 +1,37 @@
+name: Deployment engineering fixtures
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  portable:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate artifact staging
+        run: python python/staged_artifacts.py -v
+      - name: Validate incremental patch planner
+        run: python -m unittest discover -s tests -v
+      - name: Show structured synthetic fixture result
+        run: python -m python.incremental_patch
+  windows-powershell:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exercise mismatch, injected rollback and install
+        shell: powershell
+        run: |
+          Write-Host "Version: $($PSVersionTable.PSVersion)"
+          ./powershell/transactional_deployment_demo.ps1
