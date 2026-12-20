@@ -1,5 +1,7 @@
 # WIZZARD Deployment Tools
 
+[![CI status](https://github.com/KamilChmi/wizzard-deployment-tools/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/KamilChmi/wizzard-deployment-tools/actions/workflows/validate.yml) · [WIZZARD Interactive](https://github.com/KamilChmi)
+
 I use these standalone fixtures to show how I compare release manifests, verify candidate bytes and recover an accepted baseline after a failed postcondition. They run only against synthetic content. No game, service or production directory is opened or activated.
 
 | Entry point | What it demonstrates |
@@ -8,9 +10,18 @@ I use these standalone fixtures to show how I compare release manifests, verify 
 | [Artifact staging](python/staged_artifacts.py) | Exact inventory, clean failure, preservation of a fixed accepted baseline |
 | [PowerShell transaction](powershell/transactional_deployment_demo.ps1) | Same-directory file replacement with an injected failure and checked rollback |
 
-## Reproduce
+[View the deployment architecture diagram](assets/engineering-preview.svg).
 
-Python 3.11 or later; standard library only. Run from the repository root:
+## Quick start
+
+Install Python 3.11 or later for the portable fixtures. No packages beyond the standard library are required.
+
+```sh
+git clone https://github.com/KamilChmi/wizzard-deployment-tools.git
+cd wizzard-deployment-tools
+```
+
+Then run from the repository root:
 
 ```sh
 python python/staged_artifacts.py -v
@@ -25,6 +36,10 @@ On Windows PowerShell 5.1, from the repository root:
 ```
 
 The Windows fixture creates its own unique temporary folder. It takes no destination argument and neither the fixture nor the workflow modifies execution policy. The fixture retains its working folder on unexpected failure so the backup can be examined.
+
+## Verification
+
+The [verified workflow run](https://github.com/KamilChmi/wizzard-deployment-tools/actions/runs/50603673074) passed **12/12 Python checks on each of Ubuntu and Windows**. The [Windows PowerShell 5.1 job](https://github.com/KamilChmi/wizzard-deployment-tools/actions/runs/50603673074/job/156144068946) rejected a bad digest, restored the accepted bytes after an injected failure, and installed a valid synthetic candidate. The [tested source snapshot](https://github.com/KamilChmi/wizzard-deployment-tools/tree/473291822122c9803fdc2f6f134ecbff8429dc48) remains available separately from documentation changes. None of these checks deployed game code.
 
 ## Read the evidence
 

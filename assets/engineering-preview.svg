@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title description">
+  <title id="title">Deployment Tools — WIZZARD Interactive</title>
+  <desc id="description">Candidate verification and rollback. Plan: Compare SHA-256 manifests. Stage: Verify candidate bytes. Recovery: Check the restored baseline. Synthetic fixtures / No service activation.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#132333"/><stop offset="1" stop-color="#091119"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#90bad4" stroke-opacity=".08"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="640" fill="url(#background)"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <rect x="28" y="28" width="1224" height="584" rx="24" fill="none" stroke="#45566a"/>
+  <path d="M28 105V52a24 24 0 0 1 24-24h57" fill="none" stroke="#F3BF73" stroke-width="4"/>
+  <g font-family="DejaVu Sans,sans-serif">
+    <text x="74" y="89" font-size="21" font-weight="700" letter-spacing="3.3" fill="#F3BF73">WIZZARD INTERACTIVE</text>
+    <text x="73" y="180" font-size="71" font-weight="700" fill="#F1F6FA">Deployment Tools</text>
+    <text x="77" y="230" font-size="31" fill="#B5C9D8">Candidate verification and rollback</text>
+    <path d="M77 265H1203" stroke="#3E5366"/>
+    <text x="77" y="313" font-size="19" font-weight="700" letter-spacing="2.1" fill="#F3BF73">PYTHON / POWERSHELL</text>
+    <text x="1203" y="313" font-size="22" text-anchor="end" fill="#B5C9D8">Linux + Windows CI</text>
+    <g>
+      <rect x="74" y="361" width="343" height="133" rx="12" fill="#142533" stroke="#42586c"/>
+      <text x="98" y="412" font-size="29" font-weight="700" fill="#F1F6FA">Plan</text>
+      <text x="98" y="452" font-size="20" fill="#ACC1D0">Compare SHA-256 manifests</text>
+      <path d="M430 427h25m-8-7 8 7-8 7" fill="none" stroke="#F3BF73" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g>
+      <rect x="469" y="361" width="343" height="133" rx="12" fill="#142533" stroke="#42586c"/>
+      <text x="493" y="412" font-size="29" font-weight="700" fill="#F1F6FA">Stage</text>
+      <text x="493" y="452" font-size="20" fill="#ACC1D0">Verify candidate bytes</text>
+      <path d="M825 427h25m-8-7 8 7-8 7" fill="none" stroke="#F3BF73" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g>
+      <rect x="864" y="361" width="343" height="133" rx="12" fill="#142533" stroke="#42586c"/>
+      <text x="888" y="412" font-size="29" font-weight="700" fill="#F1F6FA">Recovery</text>
+      <text x="888" y="452" font-size="20" fill="#ACC1D0">Check the restored baseline</text>
+      
+    </g>
+    <text x="75" y="560" font-size="23" fill="#B5C9D8">Synthetic fixtures / No service activation</text>
+  </g>
+</svg>
