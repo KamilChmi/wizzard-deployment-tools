@@ -2,7 +2,7 @@
 
 [![CI status](https://github.com/KamilChmi/wizzard-deployment-tools/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/KamilChmi/wizzard-deployment-tools/actions/workflows/validate.yml) · [WIZZARD Interactive](https://github.com/KamilChmi)
 
-I use these standalone fixtures to show how I compare release manifests, verify candidate bytes and recover an accepted baseline after a failed postcondition. They run only against synthetic content. No game, service or production directory is opened or activated.
+I use these standalone fixtures to show how I compute a minimal patch, validate the candidate against its manifest and restore an accepted baseline if validation fails. The examples run against synthetic files in an isolated workspace.
 
 | Entry point | What it demonstrates |
 | --- | --- |
@@ -39,7 +39,7 @@ The Windows fixture creates its own unique temporary folder. It takes no destina
 
 ## Verification
 
-The [verified workflow run](https://github.com/KamilChmi/wizzard-deployment-tools/actions/runs/50603673074) passed **12/12 Python checks on each of Ubuntu and Windows**. The [Windows PowerShell 5.1 job](https://github.com/KamilChmi/wizzard-deployment-tools/actions/runs/50603673074/job/156144068946) rejected a bad digest, restored the accepted bytes after an injected failure, and installed a valid synthetic candidate. The [tested source snapshot](https://github.com/KamilChmi/wizzard-deployment-tools/tree/473291822122c9803fdc2f6f134ecbff8429dc48) remains available separately from documentation changes. None of these checks deployed game code.
+The [verified workflow run](https://github.com/KamilChmi/wizzard-deployment-tools/actions/runs/50603673074) passed **12/12 Python checks on each of Ubuntu and Windows**. The [Windows PowerShell 5.1 job](https://github.com/KamilChmi/wizzard-deployment-tools/actions/runs/50603673074/job/156144068946) rejected a bad digest, restored the accepted bytes after an injected failure, and installed a valid synthetic candidate. The [tested source snapshot](https://github.com/KamilChmi/wizzard-deployment-tools/tree/473291822122c9803fdc2f6f134ecbff8429dc48) remains available separately from documentation changes. The PowerShell job tested temporary files, not a production deployment.
 
 ## Read the evidence
 
