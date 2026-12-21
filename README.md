@@ -44,3 +44,7 @@ The [verified workflow run](https://github.com/KamilChmi/wizzard-deployment-tool
 ## Read the evidence
 
 [Architecture and limits](docs/architecture.md) · [Verification workflow](.github/workflows/validate.yml) · [Provenance](PROVENANCE.md) · [WIZZARD4S case study](https://github.com/KamilChmi/KamilChmi/blob/main/projects/wizzard4s/README.md)
+
+### Join the conversation
+
+Follow the engineering behind my game updates and discuss testing, tooling and deployment in the [official WIZZARD Interactive Discord](https://discord.gg/K6xVHGqWfK).
